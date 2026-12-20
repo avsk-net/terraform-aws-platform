@@ -51,6 +51,7 @@ Needs Terraform 1.14+, Docker, Python 3.10+, make. Step-by-step guide: [docs/loc
 | | Result |
 |---|---|
 | `make check` | 57 `terraform test` runs pass across 10 directories (including 20 negative cases that must be refused), 9 plan-checker tests, tflint clean, Checkov 195 passed / 0 failed |
+| GitHub Actions | `static` (fmt, validate, 57 tests, tflint, Checkov) **123 s**; `localstack` (the whole `make all-local` cycle on a runner) **298 s**, both green. The plan/apply/drift workflows are separate and have never run |
 | `make all-local` | clean-room run in **250 s**: bootstrap 6 resources, dev **41 resources applied** through the S3 backend, `verify-local` 26/26, plan checks 0 problems, second plan **no changes**, all four drills pass (24 assertions), `destroy` removes all 41 |
 | Stuck state lock | plan blocked with the lock ID and holder named; `force-unlock` clears it; no lock object left |
 | ForceNew | a bucket rename: Terraform says "must be replaced", the guard refuses and names `forced by: bucket`, `--allow <address>` lets it through, planning never touched the live bucket |
@@ -63,6 +64,7 @@ Needs Terraform 1.14+, Docker, Python 3.10+, make. Step-by-step guide: [docs/loc
 - **Provider `default_tags` do not reach instances launched by an Auto Scaling group** (Checkov CKV_AWS_153), so the tags are passed in and propagated.
 - **LocalStack gap**: CloudWatch Logs `AssociateKmsKey` returns HTTP 501, so flow-log encryption has a switch, off only in `localstack.tfvars`.
 - **Three assertion mistakes** (a `length()` on a single resource, a set indexed like a list, ANSI colour codes breaking text matches) were caught by the tests failing, then fixed.
+- **CI found what my laptop hid**: the `.gitignore` pattern `.checkov*` also excluded `.checkov.yaml`, so the Checkov config never reached GitHub and the first run failed; the plugin cache directory also has to be created on a fresh checkout.
 - Checkov's first scan reported 20 failing checks: ten fixed in code, the rest are listed, with reasons, in [ADR 0004](docs/adr/0004-checkov-exceptions.md).
 
 ## Design decisions
