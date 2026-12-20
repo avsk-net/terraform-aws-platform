@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+crash.log
+.lab/
+.venv/
+__pycache__/
+.pytest_cache/
+.checkov*

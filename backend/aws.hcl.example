@@ -1,0 +1,7 @@
+# Real AWS: copy to backend/aws-dev.hcl (git-ignored), fill in, then
+#   terraform init -backend-config=../../backend/aws-dev.hcl -backend-config="key=dev/terraform.tfstate"
+# No access keys here: CI authenticates with the OIDC role, a human with SSO.
+bucket       = "<state bucket created by envs/bootstrap>"
+region       = "eu-west-1"
+use_lockfile = true
+encrypt      = true

@@ -1,0 +1,20 @@
+# Version 1: resources declared at the top level.
+terraform {
+  required_version = ">= 1.14"
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~> 6.75" }
+  }
+}
+variable "bucket_name" { type = string }
+provider "aws" {
+  region                      = "eu-west-1"
+  skip_credentials_validation = true
+  skip_requesting_account_id  = true
+  skip_metadata_api_check     = true
+  s3_use_path_style           = true
+}
+resource "aws_s3_bucket" "data" { bucket = var.bucket_name }
+resource "aws_s3_bucket_versioning" "data" {
+  bucket = aws_s3_bucket.data.id
+  versioning_configuration { status = "Enabled" }
+}
