@@ -3,6 +3,8 @@ VENV  ?= $(CURDIR)/.venv
 export PYTHON := $(VENV)/bin/python
 include versions.env
 export TF_PLUGIN_CACHE_DIR := $(CURDIR)/.lab/plugin-cache
+# Terraform refuses a plugin cache directory that does not exist (a fresh CI checkout has none)
+$(shell mkdir -p $(TF_PLUGIN_CACHE_DIR) $(CURDIR)/.lab/tflint-plugins)
 export TF_IN_AUTOMATION := 1
 TF_DIRS := modules/vpc modules/iam-oidc modules/ecr modules/rds modules/alb-asg modules/state-bucket modules/cost-guardrails modules/kms-key envs/bootstrap envs/dev envs/prod
 TF_TEST_DIRS := $(filter-out envs/bootstrap,$(TF_DIRS))

@@ -1,0 +1,30 @@
+# Checkov configuration. Every skip below is an ACCEPTED RISK with a reason; the same list is explained in
+# docs/adr/0004-checkov-exceptions.md. A new skip needs a reason there. Everything else must pass.
+framework:
+  - terraform
+quiet: true
+compact: true
+skip-path:
+  - .lab
+  - .venv
+  - tests/moved          # throwaway fixtures for the `moved` drill, not infrastructure
+skip-check:
+  # S3 access logging, cross-region replication, event notifications: need a log bucket / second region / consumer per account.
+  - CKV_AWS_18
+  - CKV_AWS_144
+  - CKV2_AWS_62
+  # RDS Multi-AZ and deletion protection are per-environment inputs (prod: both true, asserted by envs/prod/tests).
+  - CKV_AWS_157
+  - CKV_AWS_293
+  # Port 80 open to the world is the HTTP->HTTPS redirect listener only (asserted by modules/alb-asg/tests).
+  - CKV_AWS_260
+  # Production hardening not built yet: WAF on the ALB and ALB access logs (next steps in the README).
+  - CKV2_AWS_28
+  - CKV_AWS_91
+  # The CI apply role must be able to create what the modules create. Compensating controls: trust restricted to a protected
+  # GitHub environment, one-hour sessions, IAM limited to project-prefixed roles (see ADR 0004).
+  - CKV_AWS_287
+  - CKV_AWS_288
+  - CKV_AWS_289
+  - CKV_AWS_290
+  - CKV_AWS_355
