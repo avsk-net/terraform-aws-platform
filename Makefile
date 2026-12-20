@@ -34,6 +34,7 @@ tflint:      ## tflint with the AWS ruleset, every directory
 	$(TFLINT) --recursive --format compact
 checkov:     ## Checkov security scan (exceptions are listed in .checkov.yaml and ADR 0004)
 	$(CHECKOV)
+	@echo "checkov: no failed checks (accepted exceptions: .checkov.yaml, docs/adr/0004)"
 check:       ## everything that needs neither cloud nor emulator
 	terraform fmt -check -recursive
 	$(MAKE) validate test pytest tflint checkov
