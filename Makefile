@@ -13,7 +13,7 @@ CHECKOV := docker run --rm -v $(CURDIR):/tf:ro $(CHECKOV_IMAGE) --config-file /t
 
 .DEFAULT_GOAL := help
 help:        ## list targets
-	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
+	@grep -hE '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
 
 venv:        ## virtualenv with boto3 and pytest (for the checks and LocalStack verification)
 	python3 -m venv $(VENV) && $(VENV)/bin/pip install -q -r requirements-dev.txt
